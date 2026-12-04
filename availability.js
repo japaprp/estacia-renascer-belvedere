@@ -1,10 +1,10 @@
 window.__ESTANCIA_AVAILABILITY__ = {
-  "updatedAt": "2026-12-03T19:57:07Z",
-  "updatedAtLocal": "2026-12-03T16:57:07-03:00",
+  "updatedAt": "2026-12-04T10:09:48Z",
+  "updatedAtLocal": "2026-12-04T07:09:48-03:00",
   "source": "availability-snapshot",
   "sourceTimeZone": "America/Sao_Paulo",
-  "rangeStart": "2025-12-03",
-  "rangeEndExclusive": "2028-12-02",
+  "rangeStart": "2025-12-04",
+  "rangeEndExclusive": "2028-12-03",
   "blockedDates": [
     "2026-05-09",
     "2026-05-10",
