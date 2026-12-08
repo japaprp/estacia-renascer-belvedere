@@ -35,7 +35,7 @@ jobs:
           GOOGLE_CALENDAR_API_KEY: ${{ secrets.GOOGLE_CALENDAR_API_KEY }}
           GOOGLE_CALENDAR_ID: ${{ secrets.GOOGLE_CALENDAR_ID }}
           GOOGLE_CALENDAR_TIMEZONE: America/Sao_Paulo
-        run: python scripts/update_availability.py
+        run: python scripts/update_availability.py --require-remote
 
       - name: Commit and push if changed
         run: |

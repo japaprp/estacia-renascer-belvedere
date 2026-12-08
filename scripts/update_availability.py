@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import argparse
 import json
 import os
+import sys
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
@@ -109,10 +111,21 @@ def write_outputs(project_root: Path, payload: Dict) -> None:
     output_js_path.write_text(js_payload, encoding="utf-8")
 
 
-def main() -> int:
+def main(argv: Optional[List[str]] = None) -> int:
+    parser = argparse.ArgumentParser(description="Update the public availability snapshot.")
+    parser.add_argument(
+        "--require-remote",
+        action="store_true",
+        help="Fail without both Google Calendar settings; leave existing snapshots untouched.",
+    )
+    require_remote = parser.parse_args(argv).require_remote
     api_key = os.getenv("GOOGLE_CALENDAR_API_KEY", "").strip()
     calendar_id = os.getenv("GOOGLE_CALENDAR_ID", "").strip()
     calendar_time_zone_name = os.getenv("GOOGLE_CALENDAR_TIMEZONE", "America/Sao_Paulo").strip() or "America/Sao_Paulo"
+    if require_remote and (not api_key or not calendar_id):
+        print("Remote update required: missing Google Calendar credentials; snapshots unchanged", file=sys.stderr)
+        return 2
+
     project_root = Path(__file__).resolve().parents[1]
 
     if not api_key or not calendar_id:
