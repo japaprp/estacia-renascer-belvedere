@@ -372,6 +372,40 @@
         color: var(--brand-main);
         text-shadow: 0 0 16px rgba(255, 255, 255, 0.1);
       }
+      /* Contact and calendar must remain usable when style CDNs are blocked. */
+      .contact-shell, .contact-shell * { box-sizing: border-box; }
+      .contact-shell { width: min(100%, 75rem); margin-inline: auto; padding-inline: 1rem; }
+      .contact-info { display: grid; gap: 1rem; margin: 2rem auto 0; max-width: 60rem; }
+      .contact-tile, .contact-address { display: flex; align-items: flex-start; gap: .5rem; min-width: 0; }
+      .contact-tile > i, .contact-address button { flex: 0 0 auto; }
+      .contact-tile > div, .contact-address > div { min-width: 0; }
+      .contact-tile p, .contact-tile a { overflow-wrap: anywhere; }
+      .contact-panels { display: grid; gap: 1.25rem; margin-block-start: 2rem; }
+      .contact-map, .calendar-card { width: 100%; min-width: 0; border-radius: .75rem; }
+      .contact-map { min-width: 0; text-align: center; }
+      .contact-map iframe { display: block; width: 100%; max-width: 100%; height: clamp(15rem, 40vw, 22rem); border: 0; border-radius: .75rem; }
+      .contact-map > a { display: inline-block; max-width: 100%; margin-block-start: .5rem; white-space: normal; overflow-wrap: anywhere; }
+      .calendar-card { background: var(--surface); color: var(--text-strong); padding: clamp(.7rem, 3vw, 1.5rem); }
+      .calendar-card > h3, .calendar-card > p { text-align: center; overflow-wrap: anywhere; }
+      .calendar-card > h3 { font-size: 1.15rem; margin: 0 0 .75rem; }
+      .calendar-card > p { font-size: .85rem; margin: .5rem 0 0; }
+      .calendar-controls { display: flex; justify-content: space-between; align-items: center; gap: .4rem; margin-block-end: .5rem; text-align: center; }
+      .calendar-controls button, .calendar-day { border: 1px solid #87929b; border-radius: .3rem; font: inherit; cursor: pointer; }
+      .calendar-controls button { padding: .25em .6em; color: #1f2937; background: #eef2f5; }
+      .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .2rem; text-align: center; }
+      .calendar-weekdays { margin-block-end: .25rem; font-size: .73em; }
+      .calendar-day { min-width: 0; padding: .28em .08em; }
+      .calendar-day--available { background: #d4edda; color: #144522; }
+      .calendar-day--busy { background: #f7d7da; color: #771d2a; }
+      .calendar-day--unknown { background: #e3e8ed; color: #283745; }
+      .calendar-day--past { background: #f3f4f6; color: #4b5563; }
+      .calendar-controls button:focus-visible, .calendar-day:focus-visible { outline: .15rem solid var(--accent-primary); outline-offset: .1rem; }
+      .calendar-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem .7rem; font-size: .75rem; margin-block-start: .6rem; }
+      .calendar-swatch { display: inline-block; width: .75em; height: .75em; margin-inline-end: .2em; border: 1px solid #87929b; border-radius: .2rem; }
+      @media (min-width: 56rem) {
+        .contact-info { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .contact-panels { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+      }
       .calendar-status--ok {
         color: var(--text-soft) !important;
       }
@@ -894,23 +928,23 @@
 
 <!-- Seleção contato -->
 <section id="contact" class="py-20 bg-camaleao-animado text-white">
-  <div class="container mx-auto px-4">
+  <div class="contact-shell">
     <div class="text-center mb-16">
       <h2 class="text-3xl md:text-4xl font-bold mb-4">Contato</h2>
       <div class="w-20 h-1 bg-white mx-auto"></div>
     </div>
 
-    <div class="mt-16 flex flex-col md:flex-row justify-around text-white contact-info max-w-4xl mx-auto">
-      <div class="mb-8 md:mb-0 flex items-center space-x-4">
+    <div class="contact-info">
+      <div class="contact-tile">
         <i class="fas fa-phone-alt text-3xl"></i>
         <div>
           <p class="font-semibold">Telefone / WhatsApp</p>
           <p><a href="https://wa.me/5516996360162" target="_blank" class="underline hover:text-green-300">(16) 99636-0162 (Márcia)</a></p>
         </div>
       </div>
-      <div class="mb-8 md:mb-0 flex items-center space-x-4">
+      <div class="contact-tile">
         <i class="fas fa-map-marker-alt text-3xl"></i>
-        <div class="flex items-center gap-2">
+        <div class="contact-address">
           <div>
             <p class="font-semibold">Endereço</p>
             <p id="endereco-texto">AV Miguel Padulla Ribeirão Preto - SP</p>
@@ -920,7 +954,7 @@
           </button>
         </div>
       </div>
-      <div class="flex items-center space-x-4">
+      <div class="contact-tile">
         <i class="fas fa-envelope text-3xl"></i>
         <div>
           <p class="font-semibold">Email</p>
@@ -934,12 +968,10 @@
     </div>
 
     <!-- Google Maps e Calendário lado a lado -->
-    <div class="mt-12 flex flex-col md:flex-row md:justify-center md:items-start gap-8">
-      <div class="rounded-lg overflow-hidden shadow-lg w-full md:w-1/2 lg:w-2/5 flex flex-col justify-stretch h-[400px]" data-aos="zoom-in">
+    <div class="contact-panels">
+      <div class="contact-map shadow-lg">
         <iframe
           src="https://www.google.com/maps?q=Ribeirão+Preto,+SP&output=embed"
-          class="w-full h-full min-h-[220px]"
-          style="border:0; min-height:220px; height:100%;"
           allowfullscreen=""
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
@@ -949,16 +981,16 @@
           <i class="fas fa-route"></i> Ver rotas
         </a>
       </div>
-      <div class="bg-white rounded-lg shadow-lg p-6 text-gray-800 w-full md:w-1/2 lg:w-2/5 flex flex-col justify-stretch h-[400px]" data-aos="zoom-in">
+      <div class="calendar-card shadow-lg">
         <h3 class="text-xl font-bold mb-4 text-center">Calendário de Disponibilidade</h3>
         <div id="calendar"></div>
-        <div class="flex justify-center gap-4 mt-2 text-xs">
-          <div class="flex items-center"><span class="inline-block w-3 h-3 rounded bg-green-200 border border-green-700 mr-1"></span>Disponível</div>
-          <div class="flex items-center"><span class="inline-block w-3 h-3 rounded bg-red-400 border border-red-700 mr-1"></span>Indisponível</div>
-          <div class="flex items-center"><span class="inline-block w-3 h-3 rounded bg-gray-200 border border-gray-500 mr-1"></span>A confirmar</div>
+        <div class="calendar-legend">
+          <div class="flex items-center"><span class="calendar-swatch calendar-day--available"></span>Disponível</div>
+          <div class="flex items-center"><span class="calendar-swatch calendar-day--busy"></span>Indisponível</div>
+          <div class="flex items-center"><span class="calendar-swatch calendar-day--unknown"></span>A confirmar</div>
         </div>
-        <p class="text-xs text-center mt-2">Datas em verde estão disponíveis. Para agendar, entre em contato!</p>
-        <p id="calendar-status" role="status" class="text-xs text-center mt-2 text-gray-600">Carregando disponibilidade...</p>
+        <p class="text-xs text-center mt-2">Datas em verde indicam disponibilidade no último calendário atualizado. Confirme com a Estância antes de planejar.</p>
+        <p id="calendar-status" role="status" class="text-xs text-center mt-2 text-gray-600">Disponibilidade a confirmar. Consulte a Estância antes de planejar a locação.</p>
       </div>
     </div>
   </div>
@@ -1132,7 +1164,7 @@
     })();
 
     // AOS animações
-    AOS.init({
+    window.AOS?.init({
       duration: 900,
       easing: 'ease-out-cubic',
       once: false,
@@ -1140,8 +1172,9 @@
       offset: 60,
     });
     // Lightbox galeria
-    const lightbox = GLightbox({ selector: '.glightbox' });
-
+    window.GLightbox?.({ selector: '.glightbox' });
+  </script>
+  <script>
     const calendarEl = document.getElementById('calendar');
     const calendarStatusEl = document.getElementById('calendar-status');
     if (calendarEl) {
@@ -1163,9 +1196,9 @@
         'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro',
       ];
       const states = {
-        available: { label: 'disponível', color: 'bg-green-200 text-green-900', tone: 'ok' },
-        busy: { label: 'indisponível', color: 'bg-red-400 text-white', tone: 'warning' },
-        unknown: { label: 'disponibilidade a confirmar', color: 'bg-gray-200 text-gray-800', tone: 'warning' },
+        available: { label: 'disponível', color: 'calendar-day--available', tone: 'ok' },
+        busy: { label: 'indisponível', color: 'calendar-day--busy', tone: 'warning' },
+        unknown: { label: 'disponibilidade a confirmar', color: 'calendar-day--unknown', tone: 'warning' },
       };
 
       function setCalendarStatus(message, tone) {
@@ -1190,19 +1223,19 @@
       function renderCalendar() {
         const firstDay = new Date(year, month, 1);
         const lastDay = new Date(year, month + 1, 0);
-        let html = `<div class='flex justify-between items-center mb-2'>
-          <button id='prevMonth' type='button' aria-label='Mês anterior' class='px-2 py-1 bg-gray-200 rounded'>&lt;</button>
+        let html = `<div class='calendar-controls'>
+          <button id='prevMonth' type='button' aria-label='Mês anterior'>&lt;</button>
           <span class='font-bold'>${monthNames[month]} ${year}</span>
-          <button id='nextMonth' type='button' aria-label='Próximo mês' class='px-2 py-1 bg-gray-200 rounded'>&gt;</button>
+          <button id='nextMonth' type='button' aria-label='Próximo mês'>&gt;</button>
         </div>`;
-        html += "<div class='grid grid-cols-7 gap-1 text-center text-xs mb-1'>";
+        html += "<div class='calendar-grid calendar-weekdays'>";
         ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].forEach(day => { html += `<div>${day}</div>`; });
-        html += "</div><div class='grid grid-cols-7 gap-1 text-center'>";
+        html += "</div><div class='calendar-grid'>";
         for (let i = 0; i < firstDay.getDay(); i++) html += '<div></div>';
         for (let day = 1; day <= lastDay.getDate(); day++) {
           const date = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
           const { label, color } = stateForDate(date);
-          html += `<button type='button' data-date='${date}' aria-label='${date}: ${label}' title='${date}: ${label}' class='py-1 rounded ${color}'>${day}</button>`;
+          html += `<button type='button' data-date='${date}' aria-label='${date}: ${label}' title='${date}: ${label}' class='calendar-day ${color}'>${day}</button>`;
         }
         calendarEl.innerHTML = html + '</div>';
       }
