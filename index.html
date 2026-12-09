@@ -24,6 +24,17 @@
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
     <link rel="stylesheet" href="assets/css/site.css" />
+    <style>
+      #calendar-verified[hidden], #calendar-unverified[hidden] { display: none; }
+      #calendar-unverified { padding: 1rem; border: 1px solid #b7791f; border-radius: .75rem; color: #572e09; background: #fff7e4; text-align: center; }
+      #calendar-unverified p + p { margin-top: .375rem; }
+      #calendar-contact { display: inline-flex; align-items: center; min-height: 44px; margin-top: .5rem; color: #19553b; text-decoration: underline; font-weight: 700; }
+      #calendar-contact:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+      #calendar-status { text-align: center; min-height: 1.25rem; }
+      @media (prefers-color-scheme: dark) { #calendar-unverified { background: #2f2315; color: #ffedcf; } #calendar-contact { color: #a7efc7; } }
+      html.dark #calendar-unverified { background: #2f2315; color: #ffedcf; }
+      html.dark #calendar-contact { color: #a7efc7; }
+    </style>
 </head>
 <body class="font-sans bg-gray-50 dark:bg-gray-900">
   <!-- Cabeçalho\Navegação -->
@@ -623,14 +634,21 @@
       </div>
       <div class="calendar-card shadow-lg">
         <h3 class="text-xl font-bold mb-4 text-center">Calendário de Disponibilidade</h3>
-        <div id="calendar"></div>
-        <div class="calendar-legend">
-          <div class="flex items-center"><span class="calendar-swatch calendar-day--available"></span>Disponível</div>
-          <div class="flex items-center"><span class="calendar-swatch calendar-day--busy"></span>Indisponível</div>
-          <div class="flex items-center"><span class="calendar-swatch calendar-day--unknown"></span>A confirmar</div>
+        <div id="calendar-unverified">
+          <p><strong>Agenda ainda não confirmada</strong></p>
+          <p>O calendário não recebeu uma atualização recente. A ausência de datas marcadas não significa que estejam livres.</p>
+          <a id="calendar-contact" href="https://wa.me/5516996360162" target="_blank" rel="noopener noreferrer">Consultar uma data pelo WhatsApp</a>
         </div>
-        <p class="text-xs text-center mt-2">Datas em verde indicam disponibilidade no último calendário atualizado. Confirme com a Estância antes de planejar.</p>
-        <p id="calendar-status" role="status" class="text-xs text-center mt-2 text-gray-600">Disponibilidade a confirmar. Consulte a Estância antes de planejar a locação.</p>
+        <div id="calendar-verified" hidden>
+          <div id="calendar"></div>
+          <div class="calendar-legend">
+            <div class="flex items-center"><span class="calendar-swatch calendar-day--available"></span>Disponível</div>
+            <div class="flex items-center"><span class="calendar-swatch calendar-day--busy"></span>Indisponível</div>
+            <div class="flex items-center"><span class="calendar-swatch calendar-day--unknown"></span>A confirmar</div>
+          </div>
+          <p class="text-xs text-center mt-2">As datas em verde ainda precisam ser confirmadas com a Estância antes de planejar.</p>
+        </div>
+        <p id="calendar-status" role="status" class="text-xs text-center mt-2 text-gray-600"></p>
       </div>
     </div>
   </div>
@@ -818,6 +836,9 @@
   <script>
     const calendarEl = document.getElementById('calendar');
     const calendarStatusEl = document.getElementById('calendar-status');
+    const calendarVerified = document.getElementById('calendar-verified');
+    const calendarUnverified = document.getElementById('calendar-unverified');
+    const calendarContact = document.getElementById('calendar-contact');
     if (calendarEl) {
       const timeZone = 'America/Sao_Paulo';
       const refreshInterval = 30000;
@@ -827,8 +848,8 @@
       }).formatToParts(new Date());
       let year = Number(today.find(part => part.type === 'year').value);
       let month = Number(today.find(part => part.type === 'month').value) - 1;
-      let snapshot = window.__ESTANCIA_AVAILABILITY__ || null;
-      let busyDates = new Set(Array.isArray(snapshot?.blockedDates) ? snapshot.blockedDates : []);
+      let snapshot = validAvailability(window.__ESTANCIA_AVAILABILITY__) ? window.__ESTANCIA_AVAILABILITY__ : null;
+      let busyDates = new Set(snapshot?.blockedDates ?? []);
       let syncing = false;
       let syncFailed = false;
 
@@ -845,6 +866,31 @@
       function setCalendarStatus(message, tone) {
         calendarStatusEl.textContent = message;
         calendarStatusEl.className = `text-xs text-center mt-2 calendar-status--${tone}`;
+      }
+
+      function validCalendarDate(value) {
+        if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+        const time = Date.parse(value + 'T00:00:00Z');
+        return Number.isFinite(time) && new Date(time).toISOString().slice(0, 10) === value;
+      }
+
+      function validAvailability(value) {
+        if (!value || value.sourceTimeZone !== timeZone
+          || typeof value.updatedAt !== 'string'
+          || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(value.updatedAt)
+          || !validCalendarDate(value.updatedAt.slice(0, 10))
+          || !Number.isFinite(Date.parse(value.updatedAt))
+          || Date.parse(value.updatedAt) > Date.now()
+          || !validCalendarDate(value.rangeStart)
+          || !validCalendarDate(value.rangeEndExclusive)
+          || value.rangeStart >= value.rangeEndExclusive
+          || !Array.isArray(value.blockedDates) || value.blockedDates.length > 1100) return false;
+        const seen = new Set();
+        for (const date of value.blockedDates) {
+          if (!validCalendarDate(date) || date < value.rangeStart || date >= value.rangeEndExclusive || seen.has(date)) return false;
+          seen.add(date);
+        }
+        return true;
       }
 
       function hasCurrentSnapshot() {
@@ -882,10 +928,19 @@
       }
 
       function showSyncStatus() {
-        if (!hasCurrentSnapshot()) {
-          setCalendarStatus('Disponibilidade a confirmar. Consulte a Estância antes de planejar a locação.', 'warning');
+        const current = hasCurrentSnapshot();
+        const focused = document.activeElement;
+        const focusedDate = focused && calendarEl.contains(focused);
+        const focusedContact = focused === calendarContact;
+        calendarVerified.hidden = !current;
+        calendarUnverified.hidden = current;
+        if (!current) {
+          const message = 'Disponibilidade a confirmar.';
+          if (calendarStatusEl.textContent !== message) setCalendarStatus(message, 'warning');
+          if (focusedDate) calendarContact.focus();
           return;
         }
+        if (focusedContact) document.getElementById('nextMonth')?.focus();
         const updated = new Intl.DateTimeFormat('pt-BR', {
           dateStyle: 'short', timeStyle: 'short', timeZone,
         }).format(new Date(snapshot.updatedAt));
@@ -893,6 +948,7 @@
       }
 
       function moveMonth(step, buttonId) {
+        if (!hasCurrentSnapshot()) { showSyncStatus(); return; }
         const date = new Date(year, month + step, 1);
         year = date.getFullYear();
         month = date.getMonth();
@@ -903,6 +959,7 @@
       calendarEl.addEventListener('click', event => {
         const button = event.target.closest('button');
         if (!button) return;
+        if (!hasCurrentSnapshot()) { showSyncStatus(); return; }
         if (button.id === 'prevMonth' || button.id === 'nextMonth') {
           moveMonth(button.id === 'prevMonth' ? -1 : 1, button.id);
         } else if (button.dataset.date) {
@@ -921,9 +978,22 @@
           });
           if (!response.ok) throw new Error('Calendário indisponível');
           const data = await response.json();
-          if (!Array.isArray(data?.blockedDates)) throw new Error('Calendário inválido');
-          snapshot = data;
-          busyDates = new Set(data.blockedDates);
+          if (!validAvailability(data)) throw new Error('Calendário inválido');
+          const incomingTime = Date.parse(data.updatedAt);
+          const knownTime = Date.parse(snapshot?.updatedAt);
+          if (!Number.isFinite(knownTime) || incomingTime > knownTime) {
+            snapshot = data;
+            busyDates = new Set(data.blockedDates);
+          } else if (incomingTime === knownTime && (
+            data.rangeStart !== snapshot.rangeStart
+            || data.rangeEndExclusive !== snapshot.rangeEndExclusive
+            || data.blockedDates.length !== busyDates.size
+            || data.blockedDates.some(date => !busyDates.has(date))
+          )) {
+            throw new Error('Calendário inconsistente');
+          } else if (incomingTime < knownTime && syncFailed) {
+            throw new Error('Calendário anterior à última versão válida');
+          }
           syncFailed = false;
         } catch {
           syncFailed = true;
