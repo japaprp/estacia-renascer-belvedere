@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" style="scroll-behavior: smooth;">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -13,425 +13,17 @@
     <meta property="og:image" content="https://japaprp.github.io/estacia-renascer-belvedere/imagens/principal.jpg">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://japaprp.github.io/estacia-renascer-belvedere/">
-    <script>
-      tailwind.config = {
-        darkMode: 'class',
-      };
-    </script>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      if (window.tailwind) window.tailwind.config = { darkMode: 'class' };
+    </script>
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
-    <style>
-      :root {
-        --page-bg: #f6f2ec;
-        --surface: #fffdfa;
-        --surface-muted: #f0ebe3;
-        --surface-soft: #e7ded2;
-        --header-bg: rgba(252, 248, 242, 0.92);
-        --header-border: rgba(176, 138, 74, 0.18);
-        --accent-primary: #b08a4a;
-        --accent-primary-hover: #8f6f39;
-        --accent-secondary: #c7ccd6;
-        --brand-main: #9a7840;
-        --brand-accent: #c2a162;
-        --text-strong: #223046;
-        --text-soft: #5d6674;
-        --text-on-accent: #fffefb;
-        --hero-overlay-top: rgba(18, 23, 34, 0.1);
-        --hero-overlay-bottom: rgba(49, 32, 21, 0.06);
-        --hero-shadow: 0 14px 34px rgba(32, 40, 58, 0.16);
-        --section-gradient-start: #4c5f77;
-        --section-gradient-mid: #6b5a47;
-        --section-gradient-end: #7e6955;
-        --footer-start: #2b2f39;
-        --footer-end: #4f3f29;
-      }
-
-      html.dark {
-        --page-bg: #08101f;
-        --surface: #101827;
-        --surface-muted: #111d30;
-        --surface-soft: #241726;
-        --header-bg: rgba(8, 16, 31, 0.9);
-        --header-border: rgba(215, 179, 106, 0.28);
-        --accent-primary: #d7b36a;
-        --accent-primary-hover: #e6c98d;
-        --accent-secondary: #c5ced9;
-        --brand-main: #ffffff;
-        --brand-accent: #d7b36a;
-        --text-strong: #f8fafc;
-        --text-soft: #d5dbe5;
-        --text-on-accent: #111827;
-        --hero-overlay-top: rgba(4, 10, 21, 0.38);
-        --hero-overlay-bottom: rgba(53, 17, 28, 0.28);
-        --hero-shadow: 0 18px 42px rgba(0, 0, 0, 0.36);
-        --section-gradient-start: #081120;
-        --section-gradient-mid: #121a31;
-        --section-gradient-end: #351420;
-        --footer-start: #081120;
-        --footer-end: #34141f;
-      }
-
-      .hero {
-        position: relative;
-        height: 80vh;
-        overflow: hidden;
-        box-shadow: var(--hero-shadow);
-        --hero-offset: 0px;
-        --hero-scale: 1.12;
-        --hero-tilt: 0deg;
-        --hero-brightness: 1.08;
-        --hero-contrast: 1.04;
-        --hero-content-offset: 0px;
-        --hero-content-scale: 1;
-        --hero-content-opacity: 1;
-        --hero-sheen-offset: 0%;
-      }
-
-      .hero::before {
-        content: "";
-        position: absolute;
-        inset: -8%;
-        background:
-          linear-gradient(
-            180deg,
-            var(--hero-overlay-top),
-            var(--hero-overlay-bottom)
-          ),
-          url('imagens/estancia_renascer_belvedere.jpeg');
-        background-size: cover;
-        background-position: center;
-        transform: translate3d(0, var(--hero-offset, 0px), 0) scale(var(--hero-scale, 1.12)) rotate(var(--hero-tilt, 0deg));
-        transform-origin: center;
-        will-change: transform;
-        filter: brightness(var(--hero-brightness, 1.08)) contrast(var(--hero-contrast, 1.03)) saturate(1.12);
-      }
-
-      .hero::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background:
-          radial-gradient(circle at 22% 18%, rgba(255, 240, 209, 0.24), transparent 34%),
-          linear-gradient(
-            115deg,
-            transparent 0%,
-            rgba(255, 236, 204, 0.11) 42%,
-            rgba(255, 236, 204, 0.16) 50%,
-            transparent 62%
-          );
-        transform: translate3d(calc(var(--hero-sheen-offset, 0%) * 0.24), 0, 0);
-        mix-blend-mode: screen;
-        opacity: 0.75;
-        pointer-events: none;
-        will-change: transform;
-      }
-
-      .hero > * {
-        position: relative;
-        z-index: 2;
-      }
-
-      .hero .container {
-        transform: translate3d(0, var(--hero-content-offset, 0px), 0) scale(var(--hero-content-scale, 1));
-        opacity: var(--hero-content-opacity, 1);
-        will-change: transform, opacity;
-        transition: opacity 0.18s linear;
-        max-width: 72rem;
-      }
-
-      .hero-copy {
-        max-width: 48rem;
-        margin: 0 auto;
-        padding: 1.75rem 1.5rem;
-        border-radius: 1.75rem;
-        background: linear-gradient(180deg, rgba(11, 18, 32, 0.34), rgba(11, 18, 32, 0.18));
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        backdrop-filter: blur(7px);
-        box-shadow: 0 20px 45px rgba(8, 15, 28, 0.18);
-      }
-
-      .hero-copy h1 {
-        letter-spacing: -0.03em;
-        text-wrap: balance;
-        text-shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
-      }
-
-      .hero-copy p {
-        max-width: 41rem;
-        margin-left: auto;
-        margin-right: auto;
-        color: rgba(255, 251, 245, 0.94);
-        text-shadow: 0 6px 22px rgba(0, 0, 0, 0.28);
-      }
-
-      .hero-actions {
-        align-items: center;
-      }
-
-      .hero-primary-btn {
-        box-shadow: 0 16px 30px rgba(125, 93, 34, 0.34);
-      }
-
-      .hero-secondary-btn {
-        background: rgba(255, 255, 255, 0.08);
-        border-color: rgba(255, 255, 255, 0.78) !important;
-        backdrop-filter: blur(4px);
-      }
-
-      .hero-secondary-btn:hover {
-        background: rgba(255, 255, 255, 0.92) !important;
-        color: #1f2937 !important;
-      }
-
-      @media (max-width: 640px) {
-        .hero-copy {
-          padding: 1.25rem 1rem;
-          border-radius: 1.25rem;
-        }
-      }
-
-      img {
-        max-width: 100%;
-      }
-      body {
-        background-color: var(--page-bg);
-        color: var(--text-strong);
-      }
-      header {
-        background-color: var(--header-bg) !important;
-        border-bottom: 1px solid var(--header-border);
-      }
-      #mobile-menu {
-        background-color: var(--header-bg) !important;
-      }
-      .site-brand {
-        color: var(--brand-main);
-        text-shadow: 0 1px 0 rgba(255, 255, 255, 0.18);
-      }
-      .site-brand-accent {
-        color: var(--brand-accent);
-      }
-      .site-brand-mark {
-        border-color: var(--accent-primary) !important;
-        box-shadow: 0 0 0 3px rgba(176, 138, 74, 0.14);
-      }
-      .gallery-item {
-        transition: transform 0.25s ease, box-shadow 0.25s ease;
-        border-radius: 0.75rem;
-        overflow: hidden;
-        background: var(--surface);
-        height: 100%;
-      }
-      .gallery-item:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 16px 32px rgba(15, 23, 42, 0.16);
-      }
-      .gallery-thumb {
-        display: block;
-        aspect-ratio: 4 / 3;
-        overflow: hidden;
-        background: var(--surface-muted);
-      }
-      .gallery-img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center;
-        display: block;
-        transition: transform 0.35s ease;
-      }
-      .gallery-item:hover .gallery-img {
-        transform: scale(1.04);
-      }
-      @media (max-width: 640px) {
-        .gallery-thumb {
-          aspect-ratio: 16 / 11;
-        }
-      }
-
-      .testimonial-card {
-        box-shadow: 0 12px 28px rgba(32, 40, 58, 0.12);
-        transition: all 0.3s ease;
-      }
-      .testimonial-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 18px 40px rgba(32, 40, 58, 0.16);
-      }
-      section, .gallery-item, .testimonial-card, .faq {
-        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
-      }
-
-      .contact-info i {
-        transition: all 0.3s ease;
-      }
-      .contact-info:hover i {
-        transform: scale(1.2);
-      }
-      .btn-anim {
-        transition: transform 0.2s, box-shadow 0.2s;
-      }
-      .btn-anim:hover {
-        transform: scale(1.04);
-        box-shadow: 0 8px 18px rgba(176, 138, 74, 0.22);
-      }
-
-      body .text-green-600,
-      body .dark\:text-green-400 {
-        color: var(--accent-primary) !important;
-      }
-      body .hover\:text-green-600:hover {
-        color: var(--accent-primary-hover) !important;
-      }
-      body .hover\:text-green-300:hover {
-        color: var(--accent-secondary) !important;
-      }
-      body .bg-green-600,
-      body .bg-green-500,
-      body .bg-green-800 {
-        background-color: var(--accent-primary) !important;
-        color: var(--text-on-accent) !important;
-      }
-      body .hover\:bg-green-700:hover,
-      body .hover\:bg-green-600:hover {
-        background-color: var(--accent-primary-hover) !important;
-        color: var(--text-on-accent) !important;
-      }
-      body .border-green-600,
-      body .dark\:border-green-400 {
-        border-color: var(--accent-primary) !important;
-      }
-      body .focus\:ring-green-400:focus {
-        --tw-ring-color: rgba(176, 138, 74, 0.36) !important;
-      }
-      body .bg-white {
-        background-color: var(--surface) !important;
-      }
-      body .bg-gray-100 {
-        background-color: var(--surface-muted) !important;
-      }
-      body .text-gray-800 {
-        color: var(--text-strong) !important;
-      }
-      body .text-gray-600 {
-        color: var(--text-soft) !important;
-      }
-
-      footer.bg-gray-900 {
-        background: linear-gradient(135deg, var(--footer-start) 0%, var(--footer-end) 100%);
-      }
-
-      @keyframes camaleaoGradient {
-        0% {
-          background-position: 0% 50%;
-        }
-        50% {
-          background-position: 100% 50%;
-        }
-        100% {
-          background-position: 0% 50%;
-        }
-      }
-
-      .bg-camaleao-animado {
-        background: linear-gradient(
-          135deg,
-          var(--section-gradient-start),
-          var(--section-gradient-mid),
-          var(--section-gradient-end)
-        );
-        background-size: 180% 180%;
-        animation: camaleaoGradient 24s ease infinite;
-      }
-      .bg-camaleao-animado h1,
-      .bg-camaleao-animado h2,
-      .bg-camaleao-animado h3,
-      .bg-camaleao-animado p,
-      .bg-camaleao-animado li,
-      .bg-camaleao-animado a,
-      .bg-camaleao-animado summary,
-      .bg-camaleao-animado span {
-        text-shadow: 0 2px 18px rgba(8, 15, 28, 0.22);
-      }
-
-      html.dark body {
-        background-color: var(--page-bg);
-        color: var(--text-strong);
-      }
-      html.dark details {
-        border: 1px solid rgba(215, 179, 106, 0.22);
-      }
-      html.dark .testimonial-card {
-        box-shadow: 0 16px 34px rgba(0, 0, 0, 0.34);
-      }
-      html.dark .site-brand {
-        color: var(--brand-main);
-        text-shadow: 0 0 16px rgba(255, 255, 255, 0.1);
-      }
-      /* Contact and calendar must remain usable when style CDNs are blocked. */
-      .contact-shell, .contact-shell * { box-sizing: border-box; }
-      .contact-shell { width: min(100%, 75rem); margin-inline: auto; padding-inline: 1rem; }
-      .contact-info { display: grid; gap: 1rem; margin: 2rem auto 0; max-width: 60rem; }
-      .contact-tile, .contact-address { display: flex; align-items: flex-start; gap: .5rem; min-width: 0; }
-      .contact-tile > i, .contact-address button { flex: 0 0 auto; }
-      .contact-tile > div, .contact-address > div { min-width: 0; }
-      .contact-tile p, .contact-tile a { overflow-wrap: anywhere; }
-      .contact-panels { display: grid; gap: 1.25rem; margin-block-start: 2rem; }
-      .contact-map, .calendar-card { width: 100%; min-width: 0; border-radius: .75rem; }
-      .contact-map { min-width: 0; text-align: center; }
-      .contact-map iframe { display: block; width: 100%; max-width: 100%; height: clamp(15rem, 40vw, 22rem); border: 0; border-radius: .75rem; }
-      .contact-map > a { display: inline-block; max-width: 100%; margin-block-start: .5rem; white-space: normal; overflow-wrap: anywhere; }
-      .calendar-card { background: var(--surface); color: var(--text-strong); padding: clamp(.7rem, 3vw, 1.5rem); }
-      .calendar-card > h3, .calendar-card > p { text-align: center; overflow-wrap: anywhere; }
-      .calendar-card > h3 { font-size: 1.15rem; margin: 0 0 .75rem; }
-      .calendar-card > p { font-size: .85rem; margin: .5rem 0 0; }
-      .calendar-controls { display: flex; justify-content: space-between; align-items: center; gap: .4rem; margin-block-end: .5rem; text-align: center; }
-      .calendar-controls button, .calendar-day { border: 1px solid #87929b; border-radius: .3rem; font: inherit; cursor: pointer; }
-      .calendar-controls button { padding: .25em .6em; color: #1f2937; background: #eef2f5; }
-      .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .2rem; text-align: center; }
-      .calendar-weekdays { margin-block-end: .25rem; font-size: .73em; }
-      .calendar-day { min-width: 0; padding: .28em .08em; }
-      .calendar-day--available { background: #d4edda; color: #144522; }
-      .calendar-day--busy { background: #f7d7da; color: #771d2a; }
-      .calendar-day--unknown { background: #e3e8ed; color: #283745; }
-      .calendar-day--past { background: #f3f4f6; color: #4b5563; }
-      .calendar-controls button:focus-visible, .calendar-day:focus-visible { outline: .15rem solid var(--accent-primary); outline-offset: .1rem; }
-      .calendar-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem .7rem; font-size: .75rem; margin-block-start: .6rem; }
-      .calendar-swatch { display: inline-block; width: .75em; height: .75em; margin-inline-end: .2em; border: 1px solid #87929b; border-radius: .2rem; }
-      @media (min-width: 56rem) {
-        .contact-info { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-        .contact-panels { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-      }
-      .calendar-status--ok {
-        color: var(--text-soft) !important;
-      }
-      .calendar-status--warning {
-        color: var(--accent-primary) !important;
-      }
-      .calendar-status--error {
-        color: #b91c1c !important;
-      }
-      html.dark .calendar-status--error {
-        color: #fca5a5 !important;
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .hero::before,
-        .hero::after,
-        .hero .container,
-        .bg-camaleao-animado,
-        .btn-anim,
-        .gallery-item,
-        .testimonial-card {
-          animation: none !important;
-          transition: none !important;
-          transform: none !important;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="assets/css/site.css" />
 </head>
 <body class="font-sans bg-gray-50 dark:bg-gray-900">
   <!-- Cabeçalho\Navegação -->
@@ -504,6 +96,10 @@
     class="hero flex items-center justify-center text-white pt-20"
     data-aos="fade-up"
   >
+    <picture class="hero-media" aria-hidden="true">
+      <source type="image/webp" srcset="assets/images/responsive/estancia_renascer_belvedere-480.webp 480w, assets/images/responsive/estancia_renascer_belvedere-720.webp 720w, assets/images/responsive/estancia_renascer_belvedere-960.webp 960w, assets/images/responsive/estancia_renascer_belvedere-1280.webp 1280w" sizes="(max-width: 639px) 640px, 100vw" />
+      <img src="imagens/estancia_renascer_belvedere.jpeg" width="1280" height="720" alt="" fetchpriority="high" />
+    </picture>
     <div class="container mx-auto px-4 text-center">
       <div class="hero-copy">
         <h1 class="text-4xl md:text-6xl font-bold mb-6">Um Espaço Versátil para o Seu Evento</h1>
@@ -662,10 +258,13 @@
         <h2 class="text-3xl md:text-4xl font-bold mb-4">Nossa Galeria</h2>
         <div class="w-20 h-1 bg-white mx-auto"></div>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 md:gap-8">
+      <div class="gallery-grid">
         <article class="gallery-item shadow-md">
           <a href="imagens/piscina.jpg" class="glightbox gallery-thumb" data-gallery="galeria" data-title="Piscina">
-            <img src="imagens/piscina.jpg" alt="Piscina" class="gallery-img" loading="lazy" decoding="async" />
+            <picture class="gallery-picture">
+              <source type="image/webp" srcset="assets/images/responsive/piscina-320.webp 320w, assets/images/responsive/piscina-480.webp 480w, assets/images/responsive/piscina-720.webp 720w, assets/images/responsive/piscina-960.webp 960w" sizes="(min-width: 1536px) 480px, (min-width: 1280px) 395px, (min-width: 1024px) 480px, (min-width: 768px) 352px, (min-width: 640px) 292px, calc(100vw - 32px)" />
+              <img src="imagens/piscina.jpg" width="960" height="558" alt="Piscina" class="gallery-img" loading="lazy" decoding="async" />
+            </picture>
           </a>
           <div class="p-4 bg-white text-gray-800">
             <h3 class="font-medium">Piscina</h3>
@@ -673,7 +272,10 @@
         </article>
         <article class="gallery-item shadow-md">
           <a href="imagens/lazer.jpeg" class="glightbox gallery-thumb" data-gallery="galeria" data-title="Área de lazer">
-            <img src="imagens/lazer.jpeg" alt="Área de lazer" class="gallery-img" loading="lazy" decoding="async" />
+            <picture class="gallery-picture">
+              <source type="image/webp" srcset="assets/images/responsive/lazer-320.webp 320w, assets/images/responsive/lazer-480.webp 480w, assets/images/responsive/lazer-720.webp 720w, assets/images/responsive/lazer-960.webp 960w, assets/images/responsive/lazer-1280.webp 1280w" sizes="(min-width: 1536px) 480px, (min-width: 1280px) 395px, (min-width: 1024px) 480px, (min-width: 768px) 352px, (min-width: 640px) 292px, calc(100vw - 32px)" />
+              <img src="imagens/lazer.jpeg" width="1440" height="665" alt="Área de lazer" class="gallery-img" loading="lazy" decoding="async" />
+            </picture>
           </a>
           <div class="p-4 bg-white text-gray-800">
             <h3 class="font-medium">Área de Lazer</h3>
@@ -681,7 +283,10 @@
         </article>
         <article class="gallery-item shadow-md">
           <a href="imagens/cozinha.jpg" class="glightbox gallery-thumb" data-gallery="galeria" data-title="Cozinha">
-            <img src="imagens/cozinha.jpg" alt="Cozinha" class="gallery-img" loading="lazy" decoding="async" />
+            <picture class="gallery-picture">
+              <source type="image/webp" srcset="assets/images/responsive/cozinha-320.webp 320w, assets/images/responsive/cozinha-480.webp 480w, assets/images/responsive/cozinha-720.webp 720w, assets/images/responsive/cozinha-960.webp 960w" sizes="(min-width: 1536px) 480px, (min-width: 1280px) 395px, (min-width: 1024px) 480px, (min-width: 768px) 352px, (min-width: 640px) 292px, calc(100vw - 32px)" />
+              <img src="imagens/cozinha.jpg" width="960" height="432" alt="Cozinha" class="gallery-img" loading="lazy" decoding="async" />
+            </picture>
           </a>
           <div class="p-4 bg-white text-gray-800">
             <h3 class="font-medium">Cozinha</h3>
@@ -689,7 +294,10 @@
         </article>
         <article class="gallery-item shadow-md">
           <a href="imagens/churrasqueira.jpeg" class="glightbox gallery-thumb" data-gallery="galeria" data-title="Churrasqueira">
-            <img src="imagens/churrasqueira.jpeg" alt="Churrasqueira" class="gallery-img" loading="lazy" decoding="async" />
+            <picture class="gallery-picture">
+              <source type="image/webp" srcset="assets/images/responsive/churrasqueira-320.webp 320w, assets/images/responsive/churrasqueira-480.webp 480w, assets/images/responsive/churrasqueira-720.webp 720w, assets/images/responsive/churrasqueira-960.webp 960w, assets/images/responsive/churrasqueira-1280.webp 1280w" sizes="(min-width: 1536px) 480px, (min-width: 1280px) 395px, (min-width: 1024px) 480px, (min-width: 768px) 352px, (min-width: 640px) 292px, calc(100vw - 32px)" />
+              <img src="imagens/churrasqueira.jpeg" width="1440" height="665" alt="Churrasqueira" class="gallery-img" loading="lazy" decoding="async" />
+            </picture>
           </a>
           <div class="p-4 bg-white text-gray-800">
             <h3 class="font-medium">Churrasqueira</h3>
@@ -697,7 +305,10 @@
         </article>
         <article class="gallery-item shadow-md">
           <a href="imagens/gramado.jpg" class="glightbox gallery-thumb" data-gallery="galeria" data-title="Gramado e vestiário">
-            <img src="imagens/gramado.jpg" alt="Gramado e vestiário" class="gallery-img" loading="lazy" decoding="async" />
+            <picture class="gallery-picture">
+              <source type="image/webp" srcset="assets/images/responsive/gramado-320.webp 320w, assets/images/responsive/gramado-480.webp 480w, assets/images/responsive/gramado-720.webp 720w, assets/images/responsive/gramado-960.webp 960w" sizes="(min-width: 1536px) 480px, (min-width: 1280px) 395px, (min-width: 1024px) 480px, (min-width: 768px) 352px, (min-width: 640px) 292px, calc(100vw - 32px)" />
+              <img src="imagens/gramado.jpg" width="960" height="432" alt="Gramado e vestiário" class="gallery-img" loading="lazy" decoding="async" />
+            </picture>
           </a>
           <div class="p-4 bg-white text-gray-800">
             <h3 class="font-medium">Gramado e Vestiário</h3>
@@ -705,7 +316,10 @@
         </article>
         <article class="gallery-item shadow-md">
           <a href="imagens/paraiso_verde.jpeg" class="glightbox gallery-thumb" data-gallery="galeria" data-title="Área externa com palmeiras">
-            <img src="imagens/paraiso_verde.jpeg" alt="Área externa com palmeiras" class="gallery-img" loading="lazy" decoding="async" />
+            <picture class="gallery-picture">
+              <source type="image/webp" srcset="assets/images/responsive/paraiso_verde-320.webp 320w, assets/images/responsive/paraiso_verde-480.webp 480w, assets/images/responsive/paraiso_verde-720.webp 720w" sizes="(min-width: 1536px) 480px, (min-width: 1280px) 395px, (min-width: 1024px) 480px, (min-width: 768px) 352px, (min-width: 640px) 292px, calc(100vw - 32px)" />
+              <img src="imagens/paraiso_verde.jpeg" width="899" height="1599" alt="Área externa com palmeiras" class="gallery-img" loading="lazy" decoding="async" />
+            </picture>
           </a>
           <div class="p-4 bg-white text-gray-800">
             <h3 class="font-medium">Área Externa</h3>
@@ -713,7 +327,10 @@
         </article>
         <article class="gallery-item shadow-md">
           <a href="imagens/casa.jpg" class="glightbox gallery-thumb" data-gallery="galeria" data-title="Casa principal">
-            <img src="imagens/casa.jpg" alt="Casa principal" class="gallery-img" loading="lazy" decoding="async" />
+            <picture class="gallery-picture">
+              <source type="image/webp" srcset="assets/images/responsive/casa-320.webp 320w, assets/images/responsive/casa-480.webp 480w, assets/images/responsive/casa-720.webp 720w, assets/images/responsive/casa-960.webp 960w" sizes="(min-width: 1536px) 480px, (min-width: 1280px) 395px, (min-width: 1024px) 480px, (min-width: 768px) 352px, (min-width: 640px) 292px, calc(100vw - 32px)" />
+              <img src="imagens/casa.jpg" width="960" height="432" alt="Casa principal" class="gallery-img" loading="lazy" decoding="async" />
+            </picture>
           </a>
           <div class="p-4 bg-white text-gray-800">
             <h3 class="font-medium">Casa Principal</h3>
@@ -721,7 +338,10 @@
         </article>
         <article class="gallery-item shadow-md">
           <a href="imagens/corredor_casa2.jpeg" class="glightbox gallery-thumb" data-gallery="galeria" data-title="Varanda com vista da piscina">
-            <img src="imagens/corredor_casa2.jpeg" alt="Varanda com vista da piscina" class="gallery-img" loading="lazy" decoding="async" />
+            <picture class="gallery-picture">
+              <source type="image/webp" srcset="assets/images/responsive/corredor_casa2-320.webp 320w, assets/images/responsive/corredor_casa2-480.webp 480w, assets/images/responsive/corredor_casa2-720.webp 720w, assets/images/responsive/corredor_casa2-960.webp 960w, assets/images/responsive/corredor_casa2-1280.webp 1280w" sizes="(min-width: 1536px) 480px, (min-width: 1280px) 395px, (min-width: 1024px) 480px, (min-width: 768px) 352px, (min-width: 640px) 292px, calc(100vw - 32px)" />
+              <img src="imagens/corredor_casa2.jpeg" width="1440" height="812" alt="Varanda com vista da piscina" class="gallery-img" loading="lazy" decoding="async" />
+            </picture>
           </a>
           <div class="p-4 bg-white text-gray-800">
             <h3 class="font-medium">Varanda com Vista</h3>
@@ -729,7 +349,10 @@
         </article>
         <article class="gallery-item shadow-md">
           <a href="imagens/corredor_casa4.jpeg" class="glightbox gallery-thumb" data-gallery="galeria" data-title="Corredor da casa">
-            <img src="imagens/corredor_casa4.jpeg" alt="Corredor da casa" class="gallery-img" loading="lazy" decoding="async" />
+            <picture class="gallery-picture">
+              <source type="image/webp" srcset="assets/images/responsive/corredor_casa4-320.webp 320w, assets/images/responsive/corredor_casa4-480.webp 480w, assets/images/responsive/corredor_casa4-720.webp 720w, assets/images/responsive/corredor_casa4-960.webp 960w, assets/images/responsive/corredor_casa4-1280.webp 1280w" sizes="(min-width: 1536px) 480px, (min-width: 1280px) 395px, (min-width: 1024px) 480px, (min-width: 768px) 352px, (min-width: 640px) 292px, calc(100vw - 32px)" />
+              <img src="imagens/corredor_casa4.jpeg" width="1440" height="814" alt="Corredor da casa" class="gallery-img" loading="lazy" decoding="async" />
+            </picture>
           </a>
           <div class="p-4 bg-white text-gray-800">
             <h3 class="font-medium">Corredor da Casa</h3>
@@ -737,7 +360,10 @@
         </article>
         <article class="gallery-item shadow-md">
           <a href="imagens/escada.jpeg" class="glightbox gallery-thumb" data-gallery="galeria" data-title="Escada e varanda externa">
-            <img src="imagens/escada.jpeg" alt="Escada e varanda externa" class="gallery-img" loading="lazy" decoding="async" />
+            <picture class="gallery-picture">
+              <source type="image/webp" srcset="assets/images/responsive/escada-320.webp 320w, assets/images/responsive/escada-480.webp 480w, assets/images/responsive/escada-720.webp 720w, assets/images/responsive/escada-899.webp 899w" sizes="(min-width: 1536px) 480px, (min-width: 1280px) 395px, (min-width: 1024px) 480px, (min-width: 768px) 352px, (min-width: 640px) 292px, calc(100vw - 32px)" />
+              <img src="imagens/escada.jpeg" width="899" height="1599" alt="Escada e varanda externa" class="gallery-img" loading="lazy" decoding="async" />
+            </picture>
           </a>
           <div class="p-4 bg-white text-gray-800">
             <h3 class="font-medium">Escada e Varanda</h3>
@@ -745,7 +371,10 @@
         </article>
         <article class="gallery-item shadow-md">
           <a href="imagens/quarto1.jpeg" class="glightbox gallery-thumb" data-gallery="galeria" data-title="Quarto casal 1">
-            <img src="imagens/quarto1.jpeg" alt="Quarto casal 1" class="gallery-img" loading="lazy" decoding="async" />
+            <picture class="gallery-picture">
+              <source type="image/webp" srcset="assets/images/responsive/quarto1-320.webp 320w, assets/images/responsive/quarto1-480.webp 480w, assets/images/responsive/quarto1-720.webp 720w, assets/images/responsive/quarto1-960.webp 960w, assets/images/responsive/quarto1-1200.webp 1200w" sizes="(min-width: 1536px) 480px, (min-width: 1280px) 395px, (min-width: 1024px) 480px, (min-width: 768px) 352px, (min-width: 640px) 292px, calc(100vw - 32px)" />
+              <img src="imagens/quarto1.jpeg" width="1200" height="2133" alt="Quarto casal 1" class="gallery-img" loading="lazy" decoding="async" />
+            </picture>
           </a>
           <div class="p-4 bg-white text-gray-800">
             <h3 class="font-medium">Quarto Casal 1</h3>
@@ -753,7 +382,10 @@
         </article>
         <article class="gallery-item shadow-md">
           <a href="imagens/quarto2.jpeg" class="glightbox gallery-thumb" data-gallery="galeria" data-title="Quarto solteiro 1">
-            <img src="imagens/quarto2.jpeg" alt="Quarto solteiro 1" class="gallery-img" loading="lazy" decoding="async" />
+            <picture class="gallery-picture">
+              <source type="image/webp" media="(max-width: 360px) and (max-resolution: 1dppx)" srcset="assets/images/responsive/quarto2-320.webp 320w" sizes="(min-width: 1536px) 480px, (min-width: 1280px) 395px, (min-width: 1024px) 480px, (min-width: 768px) 352px, (min-width: 640px) 292px, calc(100vw - 32px)" />
+              <img src="imagens/quarto2.jpeg" width="720" height="333" alt="Quarto solteiro 1" class="gallery-img" loading="lazy" decoding="async" />
+            </picture>
           </a>
           <div class="p-4 bg-white text-gray-800">
             <h3 class="font-medium">Quarto Solteiro 1</h3>
@@ -761,7 +393,10 @@
         </article>
         <article class="gallery-item shadow-md">
           <a href="imagens/quarto3.jpeg" class="glightbox gallery-thumb" data-gallery="galeria" data-title="Quarto solteiro 2">
-            <img src="imagens/quarto3.jpeg" alt="Quarto solteiro 2" class="gallery-img" loading="lazy" decoding="async" />
+            <picture class="gallery-picture">
+              <source type="image/webp" srcset="assets/images/responsive/quarto3-320.webp 320w, assets/images/responsive/quarto3-480.webp 480w, assets/images/responsive/quarto3-720.webp 720w, assets/images/responsive/quarto3-960.webp 960w, assets/images/responsive/quarto3-1200.webp 1200w" sizes="(min-width: 1536px) 480px, (min-width: 1280px) 395px, (min-width: 1024px) 480px, (min-width: 768px) 352px, (min-width: 640px) 292px, calc(100vw - 32px)" />
+              <img src="imagens/quarto3.jpeg" width="1200" height="554" alt="Quarto solteiro 2" class="gallery-img" loading="lazy" decoding="async" />
+            </picture>
           </a>
           <div class="p-4 bg-white text-gray-800">
             <h3 class="font-medium">Quarto Solteiro 2</h3>
@@ -769,7 +404,10 @@
         </article>
         <article class="gallery-item shadow-md">
           <a href="imagens/quarto4.jpeg" class="glightbox gallery-thumb" data-gallery="galeria" data-title="Quarto casal 2">
-            <img src="imagens/quarto4.jpeg" alt="Quarto casal 2" class="gallery-img" loading="lazy" decoding="async" />
+            <picture class="gallery-picture">
+              <source type="image/webp" srcset="assets/images/responsive/quarto4-320.webp 320w, assets/images/responsive/quarto4-480.webp 480w, assets/images/responsive/quarto4-720.webp 720w, assets/images/responsive/quarto4-960.webp 960w, assets/images/responsive/quarto4-1200.webp 1200w" sizes="(min-width: 1536px) 480px, (min-width: 1280px) 395px, (min-width: 1024px) 480px, (min-width: 768px) 352px, (min-width: 640px) 292px, calc(100vw - 32px)" />
+              <img src="imagens/quarto4.jpeg" width="1200" height="554" alt="Quarto casal 2" class="gallery-img" loading="lazy" decoding="async" />
+            </picture>
           </a>
           <div class="p-4 bg-white text-gray-800">
             <h3 class="font-medium">Quarto Casal 2</h3>
@@ -777,7 +415,10 @@
         </article>
         <article class="gallery-item shadow-md">
           <a href="imagens/sala.jpeg" class="glightbox gallery-thumb" data-gallery="galeria" data-title="Sala interna">
-            <img src="imagens/sala.jpeg" alt="Sala interna" class="gallery-img" loading="lazy" decoding="async" />
+            <picture class="gallery-picture">
+              <source type="image/webp" media="(max-resolution: 1dppx)" srcset="assets/images/responsive/sala-320.webp 320w, assets/images/responsive/sala-480.webp 480w" sizes="(min-width: 1536px) 480px, (min-width: 1280px) 395px, (min-width: 1024px) 480px, (min-width: 768px) 352px, (min-width: 640px) 292px, calc(100vw - 32px)" />
+              <img src="imagens/sala.jpeg" width="1200" height="554" alt="Sala interna" class="gallery-img" loading="lazy" decoding="async" />
+            </picture>
           </a>
           <div class="p-4 bg-white text-gray-800">
             <h3 class="font-medium">Sala Interna</h3>
@@ -840,7 +481,7 @@
       </div>
       <div class="relative">
         <div id="carousel-depoimentos" class="overflow-hidden">
-          <div class="flex transition-transform duration-700" style="will-change: transform;">
+          <div class="flex transition-transform duration-700">
             <div class="testimonial-card bg-white p-8 rounded-lg min-w-full">
               <div class="flex items-center mb-4">
                 <div class="text-yellow-400 text-xl mr-2">
@@ -971,7 +612,7 @@
     <div class="contact-panels">
       <div class="contact-map shadow-lg">
         <iframe
-          src="https://www.google.com/maps?q=Ribeirão+Preto,+SP&output=embed"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3717.6605844808173!2d-47.7933393!3d-21.2848989!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94b9b96e2ab9e973%3A0x144f50ec95ee3d88!2sEst%C3%A2ncia%20Renascer%20Belverdere!5e0!3m2!1spt-BR!2sus!4v1796795322336!5m2!1spt-BR!2sus"
           allowfullscreen=""
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
