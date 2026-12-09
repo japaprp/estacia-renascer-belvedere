@@ -26,6 +26,8 @@
     <link rel="stylesheet" href="assets/css/site.css" />
     <style>
       #calendar-verified[hidden], #calendar-unverified[hidden] { display: none; }
+      #calendar .calendar-day--unknown { border: 1px dashed #777b82; }
+      #calendar .calendar-unknown-mark { font-size: .68em; margin-inline-start: .2em; }
       #calendar-unverified { padding: 1rem; border: 1px solid #b7791f; border-radius: .75rem; color: #572e09; background: #fff7e4; text-align: center; }
       #calendar-unverified p + p { margin-top: .375rem; }
       #calendar-contact { display: inline-flex; align-items: center; min-height: 44px; margin-top: .5rem; color: #19553b; text-decoration: underline; font-weight: 700; }
@@ -636,15 +638,15 @@
         <h3 class="text-xl font-bold mb-4 text-center">Calendário de Disponibilidade</h3>
         <div id="calendar-unverified">
           <p><strong>Agenda ainda não confirmada</strong></p>
-          <p>O calendário não recebeu uma atualização recente. A ausência de datas marcadas não significa que estejam livres.</p>
+          <p>As datas com “?” estão a confirmar. Consulte a Estância antes de planejar.</p>
           <a id="calendar-contact" href="https://wa.me/5516996360162" target="_blank" rel="noopener noreferrer">Consultar uma data pelo WhatsApp</a>
         </div>
+        <div id="calendar"></div>
         <div id="calendar-verified" hidden>
-          <div id="calendar"></div>
           <div class="calendar-legend">
             <div class="flex items-center"><span class="calendar-swatch calendar-day--available"></span>Disponível</div>
             <div class="flex items-center"><span class="calendar-swatch calendar-day--busy"></span>Indisponível</div>
-            <div class="flex items-center"><span class="calendar-swatch calendar-day--unknown"></span>A confirmar</div>
+            <div class="flex items-center"><span class="calendar-swatch calendar-day--unknown"></span>A confirmar (?)</div>
           </div>
           <p class="text-xs text-center mt-2">As datas em verde ainda precisam ser confirmadas com a Estância antes de planejar.</p>
         </div>
@@ -921,8 +923,9 @@
         for (let i = 0; i < firstDay.getDay(); i++) html += '<div></div>';
         for (let day = 1; day <= lastDay.getDate(); day++) {
           const date = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-          const { label, color } = stateForDate(date);
-          html += `<button type='button' data-date='${date}' aria-label='${date}: ${label}' title='${date}: ${label}' class='calendar-day ${color}'>${day}</button>`;
+          const state = stateForDate(date);
+          const marker = state === states.unknown ? "<span class='calendar-unknown-mark' aria-hidden='true'>?</span>" : '';
+          html += `<button type='button' data-date='${date}' aria-label='${date}: ${state.label}' title='${date}: ${state.label}' class='calendar-day ${state.color}'>${day}${marker}</button>`;
         }
         calendarEl.innerHTML = html + '</div>';
       }
@@ -930,14 +933,12 @@
       function showSyncStatus() {
         const current = hasCurrentSnapshot();
         const focused = document.activeElement;
-        const focusedDate = focused && calendarEl.contains(focused);
         const focusedContact = focused === calendarContact;
         calendarVerified.hidden = !current;
         calendarUnverified.hidden = current;
         if (!current) {
           const message = 'Disponibilidade a confirmar.';
           if (calendarStatusEl.textContent !== message) setCalendarStatus(message, 'warning');
-          if (focusedDate) calendarContact.focus();
           return;
         }
         if (focusedContact) document.getElementById('nextMonth')?.focus();
@@ -948,7 +949,6 @@
       }
 
       function moveMonth(step, buttonId) {
-        if (!hasCurrentSnapshot()) { showSyncStatus(); return; }
         const date = new Date(year, month + step, 1);
         year = date.getFullYear();
         month = date.getMonth();
@@ -959,7 +959,6 @@
       calendarEl.addEventListener('click', event => {
         const button = event.target.closest('button');
         if (!button) return;
-        if (!hasCurrentSnapshot()) { showSyncStatus(); return; }
         if (button.id === 'prevMonth' || button.id === 'nextMonth') {
           moveMonth(button.id === 'prevMonth' ? -1 : 1, button.id);
         } else if (button.dataset.date) {
