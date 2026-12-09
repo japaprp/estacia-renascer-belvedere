@@ -28,8 +28,8 @@
 <body class="font-sans bg-gray-50 dark:bg-gray-900">
   <!-- Cabeçalho\Navegação -->
   <header class="fixed w-full bg-white/90 backdrop-blur shadow-md z-50">
-    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
-      <div class="flex items-center gap-3">
+    <div class="container mx-auto px-4 py-3 site-header-inner">
+      <div class="site-header-brand">
         <img
           src="imagens/piscina.jpg"
           alt="Logo Estância Renascer Belvedere"
@@ -41,10 +41,8 @@
           Estância Renascer <span class="site-brand-accent">Belvedere</span>
         </h1>
       </div>
-      <button id="toggle-dark" aria-label="Alternar modo escuro" class="ml-4 px-3 py-2 rounded-lg bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-100 shadow hover:bg-gray-300 dark:hover:bg-gray-600 transition duration-200">
-        <i class="fas fa-moon"></i>
-      </button>
-      <nav class="hidden md:flex space-x-8">
+      <div class="site-header-actions">
+        <nav class="site-header-nav" aria-label="Navegação principal">
         <a href="#home" class="text-gray-800 hover:text-green-600 font-medium"
           >Início</a
         >
@@ -60,10 +58,15 @@
         <a href="#contact" class="text-gray-800 hover:text-green-600 font-medium"
           >Contato</a
         >
-      </nav>
-      <button class="md:hidden text-gray-800" id="menu-toggle">
-        <i class="fas fa-bars text-2xl"></i>
-      </button>
+        </nav>
+        <button type="button" id="toggle-dark" class="site-header-control site-theme-toggle" aria-label="Modo escuro" aria-pressed="false" title="Alternar modo escuro">
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.9 13.4A9 9 0 0 1 10.6 3.1 9 9 0 1 0 20.9 13.4Z"/></svg>
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/></svg>
+        </button>
+        <button type="button" class="site-header-control site-menu-toggle" id="menu-toggle" aria-label="Menu de navegação" aria-controls="mobile-menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
     </div>
     <!--  Menu movél -->
     <div
@@ -102,11 +105,7 @@
     </picture>
     <div class="container mx-auto px-4 text-center">
       <div class="hero-copy">
-        <h1 class="text-4xl md:text-6xl font-bold mb-6">Um Espaço Versátil para o Seu Evento</h1>
-        <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
-          Locação de espaço para eventos sociais, corporativos e encontros
-          especiais, com liberdade para montar tudo do seu jeito.
-        </p>
+        <h1 class="hero-title font-bold mb-6">Espaço para eventos em Ribeirão Preto,<span class="hero-title-details"> com piscina, gramado e casa de apoio.</span></h1>
         <div class="hero-actions flex flex-col sm:flex-row justify-center gap-4">
           <a
             href="#contact"
@@ -667,28 +666,28 @@
       const html = document.documentElement;
       if (!btn) return;
 
-      const icon = btn.querySelector('i');
-      const updateThemeIcon = () => {
-        if (!icon) return;
-        const isDark = html.classList.contains('dark');
-        icon.classList.toggle('fa-moon', !isDark);
-        icon.classList.toggle('fa-sun', isDark);
-        btn.setAttribute('aria-pressed', String(isDark));
+      const system = window.matchMedia('(prefers-color-scheme: dark)');
+      let saved = null;
+      try {
+        const preference = localStorage.getItem('theme');
+        if (preference === 'light' || preference === 'dark') saved = preference;
+      } catch (_) {
+        // The control remains usable without persistent storage.
+      }
+      const applyTheme = (dark) => {
+        html.classList.toggle('dark', dark);
+        btn.setAttribute('aria-pressed', String(dark));
       };
 
-      if (localStorage.getItem('theme') === 'dark' || (window.matchMedia('(prefers-color-scheme: dark)').matches && !localStorage.getItem('theme'))) {
-        html.classList.add('dark');
-      }
-      updateThemeIcon();
-
+      applyTheme(saved === null ? system.matches : saved === 'dark');
+      system.addEventListener?.('change', (event) => {
+        if (saved === null) applyTheme(event.matches);
+      });
       btn.addEventListener('click', function() {
-        html.classList.toggle('dark');
-        if (html.classList.contains('dark')) {
-          localStorage.setItem('theme', 'dark');
-        } else {
-          localStorage.setItem('theme', 'light');
-        }
-        updateThemeIcon();
+        const dark = !html.classList.contains('dark');
+        saved = dark ? 'dark' : 'light';
+        applyTheme(dark);
+        try { localStorage.setItem('theme', saved); } catch (_) {}
       });
     });
     // Botão copiar endereço
@@ -750,7 +749,8 @@
     const mobileMenu = document.getElementById('mobile-menu');
     if (menuToggle && mobileMenu) {
       menuToggle.addEventListener('click', () => {
-        mobileMenu.classList.toggle('hidden');
+        const hidden = mobileMenu.classList.toggle('hidden');
+        menuToggle.setAttribute('aria-expanded', String(!hidden));
       });
     }
 
