@@ -35,6 +35,9 @@
       .contact-panels > .contact-map,.contact-panels > .calendar-card{padding:0;background:transparent;color:inherit;box-shadow:none}
       .contact-panels h3.contact-panel-title{margin:0 0 .75rem;padding:0 .5rem;color:#fff;font-size:clamp(1rem,.95rem + .25vw,1.15rem);font-weight:700;line-height:1.4;text-align:center;text-wrap:balance;overflow-wrap:anywhere}
       .contact-panels .contact-map iframe,.contact-panels .official-google-calendar{display:block;width:100%;max-width:100%;height:var(--estancia-embed-height);border:0;border-radius:.75rem;background:#fff}
+      @media (max-width: 40rem) {
+        #faq .faq-items { margin-inline: clamp(.5rem, 2.8vw, .875rem); }
+      }
     </style>
 </head>
 <body class="font-sans bg-gray-50 dark:bg-gray-900">
@@ -455,7 +458,7 @@
         <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-800">Perguntas Frequentes</h2>
         <div class="w-20 h-1 bg-green-600 mx-auto"></div>
       </div>
-        <div class="space-y-6">
+        <div class="space-y-6 faq-items">
           <details class="bg-gray-100 rounded-lg p-4">
           <summary class="font-semibold cursor-pointer">Qual é a capacidade do espaço?</summary>
           <p class="mt-2">A Estância acomoda até 120 pessoas, com possibilidade de ajuste conforme o formato do evento e negociação prévia.</p>
