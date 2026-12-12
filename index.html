@@ -25,9 +25,15 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
     <link rel="stylesheet" href="assets/css/site.css" />
     <style>
-      .contact-panels{--estancia-embed-height:clamp(14.5rem,38vw,20rem)}
+      .contact-panels {
+        --estancia-embed-height:clamp(14.5rem,38vw,20rem);
+        grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));
+        column-gap:clamp(1rem,2vw,1.5rem);
+        row-gap:clamp(1.75rem,5vw,2.5rem);
+        align-items:start;
+      }
       .contact-panels > .contact-map,.contact-panels > .calendar-card{padding:0;background:transparent;color:inherit;box-shadow:none}
-      .contact-panels h3.contact-panel-title{margin:0 0 .75rem;padding:0 .5rem;font-size:1.15rem;line-height:1.5;text-align:center;overflow-wrap:anywhere}
+      .contact-panels h3.contact-panel-title{margin:0 0 .75rem;padding:0 .5rem;color:#fff;font-size:clamp(1rem,.95rem + .25vw,1.15rem);font-weight:700;line-height:1.4;text-align:center;text-wrap:balance;overflow-wrap:anywhere}
       .contact-panels .contact-map iframe,.contact-panels .official-google-calendar{display:block;width:100%;max-width:100%;height:var(--estancia-embed-height);border:0;border-radius:.75rem;background:#fff}
     </style>
 </head>
