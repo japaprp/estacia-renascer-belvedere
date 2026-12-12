@@ -25,7 +25,10 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
     <link rel="stylesheet" href="assets/css/site.css" />
     <style>
-      .official-google-calendar{display:block;width:100%;height:clamp(22rem,52vh,24rem);border:0;border-radius:.75rem;background:#fff}
+      .contact-panels{--estancia-embed-height:clamp(15rem,40vw,22rem)}
+      .contact-panels > .contact-map,.contact-panels > .calendar-card{padding:0}
+      .contact-panels h3.contact-panel-title{margin:0 0 .75rem;padding:0 .5rem;font-size:1.15rem;line-height:1.5;text-align:center;overflow-wrap:anywhere}
+      .contact-panels .contact-map iframe,.contact-panels .official-google-calendar{display:block;width:100%;max-width:100%;height:var(--estancia-embed-height);border:0;border-radius:.75rem;background:#fff}
       .official-calendar-links{text-align:center;margin:.625rem 0}
       .official-calendar-links a,.calendar-transition a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}
       .calendar-transition{border:1px solid #b7791f;border-radius:.75rem;background:#fff6df;color:#572e09;padding:.875rem 1rem;margin:.75rem 0 0;text-align:center}
@@ -33,7 +36,6 @@
       .calendar-transition a{color:#19553b;font-weight:700}
       html.dark .calendar-transition{background:#2f2315;color:#ffedcf}
       html.dark .calendar-transition a{color:#a7efc7}
-      @media(max-width:480px){.official-google-calendar{height:clamp(21rem,52svh,24rem)}}
     </style>
 </head>
 <body class="font-sans bg-gray-50 dark:bg-gray-900">
@@ -621,6 +623,7 @@
     <!-- Google Maps e Calendário lado a lado -->
     <div class="contact-panels">
       <div class="contact-map shadow-lg">
+        <h3 class="contact-panel-title">Localização</h3>
         <iframe
           src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3717.6605844808173!2d-47.7933393!3d-21.2848989!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94b9b96e2ab9e973%3A0x144f50ec95ee3d88!2sEst%C3%A2ncia%20Renascer%20Belverdere!5e0!3m2!1spt-BR!2sus!4v1796795322336!5m2!1spt-BR!2sus"
           allowfullscreen=""
@@ -633,7 +636,7 @@
         </a>
       </div>
       <div class="calendar-card shadow-lg">
-        <h3 class="text-xl font-bold mb-4 text-center">Calendário de Disponibilidade</h3>
+        <h3 class="contact-panel-title">Reservas da Estância</h3>
         <iframe class="official-google-calendar" src="https://calendar.google.com/calendar/embed?src=1356ee5e49dae425a914b6071631f16d8fa1105142049d77c3f078ff09338772%40group.calendar.google.com&amp;ctz=America%2FSao_Paulo&amp;hl=pt_BR&amp;mode=MONTH&amp;wkst=1&amp;showTitle=0&amp;showPrint=0&amp;showTabs=0&amp;showCalendars=0" title="Google Agenda de Reservas da Estância"
           loading="lazy" referrerpolicy="strict-origin-when-cross-origin" aria-describedby="calendar-transition"></iframe>
         <div id="calendar-transition" class="calendar-transition" role="note">
